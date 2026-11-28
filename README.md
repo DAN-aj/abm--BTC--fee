@@ -61,22 +61,10 @@ ba điều kiện RBF; hết hạn khi `N_waited > d`; Miner chọn tham lam (h�
 chọn nhanh (top-K) khớp 100% với duyệt tuần tự; bảo toàn giao dịch, dung lượng khối, tính tất định theo seed, CRN;
 và xu hướng của H1, H2, H3.
 
-## 4. Quyết định thiết kế khi tài liệu mâu thuẫn / chưa rõ
+## 4. Quyết định thiết kế
 
-- **Quá hạn:** mục 2.2.4 (EXPIRED, loại khỏi Mempool) mâu thuẫn mục 2.4.3d (quá hạn vẫn chờ). Mặc định theo 2.4.3d
-  (cần cho UR = N_in_mempool/N_total); bật tuỳ chọn _"Loại giao dịch quá hạn"_ để theo 2.2.4.
-- **Hai chế độ quần thể:** `experiment` (Bảng 2.4c: d = 2 khối, ngân sách cố định) dùng cho H1–H3; `urgency`
-  (mục 2.2.4: URGENT 20%/MEDIUM 50%/LOW 30%, Deadline 20/60/240 phút = 2/6/24 khối, trần phí Uniform, phí đầu theo P90+1/P50/1)
-  dùng ở "Chạy đơn".
 - **H1:** nếu mọi giao dịch cùng một mức phí thì phí không tạo ưu tiên (FIFO). Vì vậy mỗi giao dịch được gán ngẫu nhiên một
   trong các mức phí (2/10/30 sat/vB) trong cùng thị trường, rồi so sánh theo nhóm phí.
 - **H2:** mặc định thị trường hỗn hợp (50% RBF) so sánh hai nhóm trong cùng lượt chạy; có tuỳ chọn hai thị trường riêng (0% vs 100%).
   Ngân sách 3.000/8.000/20.000 sat với 200 vB ứng với trần 15/40/100 sat/vB.
-- **H3-3B:** tài liệu không nêu tỷ lệ RBF; mặc định 70% (chỉnh được).
-- **Thời gian xác nhận:** tính từ `a_i = t` đến cuối bước `c_i = t + 1` (mục 2.4.3d); đơn vị phút và số khối.
-  Ngoài W̄ chỉ trên giao dịch đã xác nhận (đúng tài liệu), còn có phiên bản _có kiểm duyệt_ (giao dịch chưa xác nhận tính đến cuối kỳ)
-  vì W̄ theo tài liệu bị thiên lệch thấp khi mạng tắc nghẽn.
-- **DSR / tồn đọng tại Deadline:** chỉ tính mẫu đã theo dõi đủ đến mốc Deadline (mục 2.3.9).
-- **Phí biên:** thống kê trên "khối đầy" (lấp đầy ≥ 99%); vận tốc phí biên `v_f` tính giữa hai khối liên tiếp, đơn vị (sat/vB)/phút.
-- **Dòng ngẫu nhiên độc lập** (đến / khối / gán nhóm) cho phép dùng chung số ngẫu nhiên (CRN) giữa các kịch bản cùng seed.
-# abm--BTC--fee
+- **H3-3B:** tỷ lệ RBF mặc định 70% (chỉnh được).
