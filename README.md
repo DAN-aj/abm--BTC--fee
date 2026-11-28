@@ -79,3 +79,4 @@ và xu hướng của H1, H2, H3.
 - **DSR / tồn đọng tại Deadline:** chỉ tính mẫu đã theo dõi đủ đến mốc Deadline (mục 2.3.9).
 - **Phí biên:** thống kê trên "khối đầy" (lấp đầy ≥ 99%); vận tốc phí biên `v_f` tính giữa hai khối liên tiếp, đơn vị (sat/vB)/phút.
 - **Dòng ngẫu nhiên độc lập** (đến / khối / gán nhóm) cho phép dùng chung số ngẫu nhiên (CRN) giữa các kịch bản cùng seed.
+# abm--BTC--fee
